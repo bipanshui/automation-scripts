@@ -14,7 +14,7 @@ sudo systemctl disable nginx || true
 
 echo "Removing Jenkins and Nginx packages..."
 
-sudo apt purge -y jenkins nginx openjdk-21-jdk
+sudo apt purge -y jenkins nginx fontconfig openjdk-21-jre
 
 echo "Removing unused dependencies..."
 
@@ -23,7 +23,7 @@ sudo apt autoremove -y
 echo "Removing Jenkins repository and key..."
 
 sudo rm -f /etc/apt/sources.list.d/jenkins.list
-sudo rm -f /usr/share/keyrings/jenkins-keyring.asc
+sudo rm -f /etc/apt/keyrings/jenkins-keyring.asc
 
 echo "Removing Jenkins data and configs..."
 

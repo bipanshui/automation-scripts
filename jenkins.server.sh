@@ -5,17 +5,18 @@ echo "updating system packages..."
 sudo apt update -y  
 
 echo "installing java"
-sudo apt install fontconfig openjdk-21-jre
+sudo apt install -y fontconfig openjdk-21-jre
 
 java -version
 
+sudo install -d -m 0755 /etc/apt/keyrings
 sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
   https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
 sudo apt update
-sudo apt install jenkins
+sudo apt install -y jenkins
 
 echo "Installing nginx"
 sudo apt install -y nginx
@@ -54,7 +55,7 @@ echo "Removing default nginx site"
 sudo rm -rf /etc/nginx/sites-available/default
 
 echo "Enabling nginx config"
-sudo ln -sf /etc/nginx/sites-available/jenkins /etc/nginx/sites-enables/jenkins
+sudo ln -sf /etc/nginx/sites-available/jenkins /etc/nginx/sites-enabled/jenkins
 
 echo "Testing nginx"
 sudo nginx -t 
