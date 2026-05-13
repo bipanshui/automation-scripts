@@ -9,6 +9,11 @@ sudo apt install -y fontconfig openjdk-21-jre
 
 java -version
 
+# Remove any stale Jenkins repo/key material before re-adding the current key.
+sudo rm -f /etc/apt/sources.list.d/jenkins.list
+sudo rm -f /etc/apt/keyrings/jenkins-keyring.asc
+sudo rm -f /usr/share/keyrings/jenkins-keyring.asc
+
 sudo install -d -m 0755 /etc/apt/keyrings
 sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
   https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key

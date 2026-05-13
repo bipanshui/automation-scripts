@@ -24,6 +24,7 @@ echo "Removing Jenkins repository and key..."
 
 sudo rm -f /etc/apt/sources.list.d/jenkins.list
 sudo rm -f /etc/apt/keyrings/jenkins-keyring.asc
+sudo rm -f /usr/share/keyrings/jenkins-keyring.asc
 
 echo "Removing Jenkins data and configs..."
 
