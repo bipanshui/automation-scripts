@@ -6,21 +6,22 @@ sudo apt update -y
 
 echo "installing java"
 sudo apt install -y openjdk-21-jdk
-
 echo "Installing required packages..."
-sudo apt install -y curl gnupg2 ca-certificates lsb-release ubuntu-keyring
+sudo apt install -y curl gnupg ca-certificates
+
+echo "Creating keyrings directory..."
+sudo mkdir -p /etc/apt/keyrings
+
+echo "Downloading Jenkins GPG key..."
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | \
+sudo gpg --dearmor -o /etc/apt/keyrings/jenkins.gpg
 
 echo "Adding Jenkins repository..."
-curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | \
-sudo tee /usr/share/keyrings/jenkins-keyring.asc > /dev/null
-
-echo "Adding Jenkins apt source..."
-echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
-https://pkg.jenkins.io/debian-stable binary/ | \
+echo "deb [signed-by=/etc/apt/keyrings/jenkins.gpg] https://pkg.jenkins.io/debian-stable binary/" | \
 sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
 
-echo "Updating packages again"
-sudo apt update -y 
+echo "Updating packages..."
+sudo apt update
 
 echo "Installing jenkins"
 sudo apt install -y jenkins
